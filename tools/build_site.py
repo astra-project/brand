@@ -204,7 +204,7 @@ DOS = [
     "Use the mono version for one-colour printing, embossing, and on photographs.",
     "Keep clear space of one star height on every side.",
     "Below 48 px, use the compact mark.",
-    "Typeset the name in running text as ASTRA, in capitals. Spell it out as Agentic Schema for Transparent Research Analysis on first use.",
+    "Typeset the name in running text as ASTRA, in capitals. Spell it out as Agentic Schema for Transparent Research Artifacts on first use.",
 ]
 NEVERS = "Never add shadows, glows, gradients or outlines; never rotate the mark; never rebuild the wordmark in another typeface."
 
@@ -231,7 +231,7 @@ def chips(scheme):
 
 TYPE = [
     ("Quattrocento", "Wordmark and headings", '<span class="ts-word">ASTRA</span><span class="ts-head">What the mark shows</span>'),
-    ("Alegreya, small caps", "Labels, eyebrows and the descriptor", '<span class="ts-sc">Agentic Schema for Transparent Research Analysis</span>'),
+    ("Alegreya, small caps", "Labels, eyebrows and the descriptor", '<span class="ts-sc">Agentic Schema for Transparent Research Artifacts</span>'),
     ("Newsreader", "Body text and italic captions",
      '<span class="ts-body">A universe picks one option per decision it uses. <em>The same analysis can carry many universes.</em></span>'),
 ]
@@ -526,7 +526,7 @@ def web_page():
     <div class="tbl"><table class="files"><tbody>{files_html()}</tbody></table></div>
   </section>
 
-  <p class="foot">ASTRA, the Agentic Schema for Transparent Research Analysis. Source: <a href="{REPO_URL}">{REPO_URL.removeprefix("https://")}</a>.</p>
+  <p class="foot">ASTRA, the Agentic Schema for Transparent Research Artifacts. Source: <a href="{REPO_URL}">{REPO_URL.removeprefix("https://")}</a>.</p>
 </div>
 </body>
 </html>
