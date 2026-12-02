@@ -266,7 +266,7 @@ WORDMARK_FACE = FONTS / "Quattrocento-Regular.woff2"  # stems ≈ the mark's lin
 WORD = "ASTRA"
 WORD_TRACK = 0.15            # generous Roman-inscription spacing
 WORD_ADJUST = {3: -0.03}     # R→A: the open diagonal reads loose; pull it in
-DESCRIPTOR = "AGENTIC SCHEMA FOR TRANSPARENT RESEARCH ANALYSIS"
+DESCRIPTOR = "ANALYSIS SCHEMA FOR TRANSPARENT RESEARCH ARTIFACTS"
 
 
 def wordmark(face: Face, x, baseline, cap_px, colour):
@@ -388,9 +388,9 @@ def build_lockups():
                                              "ASTRA logo: the ASTRA mark followed by the ASTRA wordmark.")
         body, bb = layout_horizontal(scheme, word, alg)
         files[f"astra-lockup-descriptor{suffix}"] = doc(
-            body, with_pad(bb, pad), "ASTRA: Agentic Schema for Transparent Research Analysis",
+            body, with_pad(bb, pad), "ASTRA: Analysis Schema for Transparent Research Artifacts",
             "ASTRA logo with descriptor: the ASTRA mark, the ASTRA wordmark, and the line "
-            "Agentic Schema for Transparent Research Analysis.")
+            "Analysis Schema for Transparent Research Artifacts.")
         body, bb = layout_stacked(scheme, word)
         files[f"astra-lockup-stacked{suffix}"] = doc(body, with_pad(bb, pad), "ASTRA",
                                                      "ASTRA logo, stacked: the ASTRA mark above the ASTRA wordmark.")

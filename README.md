@@ -1,13 +1,13 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="logo/astra-lockup-descriptor-dark.svg">
-    <img alt="ASTRA: Agentic Schema for Transparent Research Analysis" src="logo/astra-lockup-descriptor.svg" width="560">
+    <img alt="ASTRA: Analysis Schema for Transparent Research Artifacts" src="logo/astra-lockup-descriptor.svg" width="560">
   </picture>
 </p>
 
 # ASTRA brand
 
-The logo, colours, type and usage rules for [ASTRA](https://astra-spec.org), the Agentic Schema for Transparent Research Analysis.
+The logo, colours, type and usage rules for [ASTRA](https://astra-spec.org), the Analysis Schema for Transparent Research Artifacts.
 
 - **[branding.pdf](branding.pdf)**: the brand guide, seven pages, to read or send.
 - **[docs/index.html](docs/index.html)**: the same guide as a web page, ready for GitHub Pages.
