@@ -1,0 +1,25 @@
+name: Continuous release
+
+# Publishes a preview package for every pull request and push to main, so ASTRA
+# UI or the MyST theme can try a brand change before it is released.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions: {}
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - run: npm test
+      - run: npx --yes pkg-pr-new@0.0.95 publish . --comment=update
