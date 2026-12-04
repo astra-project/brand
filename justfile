@@ -2,8 +2,8 @@
 default:
     @just --list
 
-# Regenerate everything: SVGs, PNGs, tokens, the web guide and branding.pdf
-build: png site pdf
+# Regenerate everything: SVGs, PNGs, tokens, web fonts, the web guide and branding.pdf
+build: png fonts site pdf
 
 # SVGs and tokens/colors.css
 svg:
@@ -12,6 +12,10 @@ svg:
 # SVGs, tokens/colors.css and every PNG and ICO (needs rsvg-convert and ImageMagick)
 png:
     uv run tools/build_logo.py
+
+# fonts/web/: the web fonts and fonts.css
+fonts:
+    uv run tools/build_fonts.py
 
 # docs/index.html, the web guide
 site:
@@ -25,7 +29,12 @@ pdf:
 check:
     uv run tools/check_assets.py
 
-# What CI runs: regenerate the checked files, fail on any difference, check the rules
-ci: svg site
+# Check the npm package: what it ships, and that every export and font resolves
+package:
+    npm test
+
+# What CI runs: regenerate the checked files, fail on any difference, check the rules and the package
+ci: svg fonts site
     git diff --exit-code
     uv run tools/check_assets.py
+    npm test

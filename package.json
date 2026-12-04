@@ -1,0 +1,47 @@
+{
+  "name": "@astra-spec/brand",
+  "version": "0.1.0",
+  "description": "The ASTRA brand: logo, colour tokens and fonts of the Agentic Schema for Transparent Research Artifacts.",
+  "license": "BSD-3-Clause AND OFL-1.1",
+  "homepage": "https://github.com/astra-project/brand#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/astra-project/brand.git"
+  },
+  "bugs": {
+    "url": "https://github.com/astra-project/brand/issues"
+  },
+  "keywords": [
+    "astra",
+    "brand",
+    "design-tokens",
+    "fonts",
+    "logo"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    "./colors.css": "./tokens/colors.css",
+    "./colors.json": "./tokens/colors.json",
+    "./fonts.css": "./fonts/web/fonts.css",
+    "./logo/*.svg": "./logo/*.svg",
+    "./icons/*": "./icons/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "tokens/colors.css",
+    "tokens/colors.json",
+    "fonts/web/",
+    "fonts/OFL-*.txt",
+    "logo/*.svg",
+    "icons/"
+  ],
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "prepublishOnly": "npm test"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

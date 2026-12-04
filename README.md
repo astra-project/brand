@@ -42,7 +42,9 @@ Nothing in the mark is symmetric. A symmetric A under a star reads as a rocket; 
 | A social preview or Open Graph image | [`social/astra-social-card-1280x640.png`](social/astra-social-card-1280x640.png) |
 | A PNG of any logo | `logo/png/*@2x.png`, transparent |
 | The colours in code or a design tool | [`tokens/colors.css`](tokens/colors.css), [`tokens/colors.json`](tokens/colors.json) |
-| The fonts | [`fonts/`](fonts) |
+| The fonts, for design tools and print | [`fonts/`](fonts) |
+| The fonts on a web page | [`fonts/web/fonts.css`](fonts/web/fonts.css) |
+| Any of these in a web project | The npm package, [below](#from-npm) |
 
 Every SVG is transparent, uses only brand colours, has a title and description for screen readers, and namespaces its IDs so several can be inlined on one page. Its parts carry classes (`astra-links`, `astra-path`, `astra-stars`, `astra-options`, `astra-universe`, `astra-wordmark`, `astra-descriptor`, `astra-rule`, `astra-glyph`), so an inlined copy can be recoloured with CSS.
 
@@ -81,6 +83,28 @@ The colours as CSS custom properties:
 @import "tokens/colors.css";  /* --astra-brand-light-ink, --astra-brand-dark-gold, ... */
 ```
 
+## From npm
+
+The colours, fonts, logos and icons are published as [`@astra-spec/brand`](https://www.npmjs.com/package/@astra-spec/brand):
+
+```sh
+npm install @astra-spec/brand
+```
+
+```css
+@import "@astra-spec/brand/colors.css";  /* --astra-brand-light-ink, --astra-brand-dark-gold, ... */
+@import "@astra-spec/brand/fonts.css";   /* the web fonts, and --astra-brand-font-heading, -label, -body, -mono */
+
+body {
+  font-family: var(--astra-brand-font-body);
+  color: var(--astra-brand-light-ink);
+}
+```
+
+A bundler such as Vite or webpack resolves these imports and copies the font files a page uses. The SVG logos and the icons import by path, such as `@astra-spec/brand/logo/astra-lockup.svg` or `@astra-spec/brand/icons/favicon.svg`. The full fonts, the PNG renders and the social card stay in this repository.
+
+The package holds the brand's primitives: the colours of each scheme and the faces of each typographic role. Semantic roles that follow the page's scheme, such as text, surface, accent or a record kind, belong to the application or the component library that uses them.
+
 ## Colours
 
 | Role | Light grounds | Dark grounds |
@@ -102,6 +126,8 @@ The values come from the Lightcone Research palette. Gold is the colour ASTRA UI
 | Newsreader | Body text and italic captions |
 | IBM Plex Mono | Code and file names (Google Fonts, not bundled) |
 
+Design tools and print use the full fonts in [`fonts/`](fonts). Web pages use the lighter versions in [`fonts/web/`](fonts/web), which [`fonts.css`](fonts/web/fonts.css) declares with a font stack for each role: `--astra-brand-font-heading`, `--astra-brand-font-label`, `--astra-brand-font-body` and `--astra-brand-font-mono`. Alegreya and Newsreader are each split into a Latin file and a file with their other characters, which a browser downloads only for a page that uses them. Newsreader's optical size is fixed at 16, the size of body text and captions. Quattrocento is unchanged.
+
 The wordmark in the SVGs is outlined, so it renders without the font installed.
 
 ## Rules in brief
@@ -115,10 +141,10 @@ The wordmark in the SVGs is outlined, so it renders without the font installed.
 
 ## Working on the brand
 
-Every file in `logo/`, `icons/`, `social/`, `tokens/colors.css`, `docs/index.html` and `branding.pdf` is generated. Change the sources and rebuild; [CONTRIBUTING.md](CONTRIBUTING.md) explains how.
+Every file in `logo/`, `icons/`, `social/`, `fonts/web/`, `tokens/colors.css`, `docs/index.html` and `branding.pdf` is generated. Change the sources and rebuild; [CONTRIBUTING.md](CONTRIBUTING.md) explains how.
 
 ```sh
-just build   # everything: SVGs, PNGs, tokens, the web guide and branding.pdf
+just build   # everything: SVGs, PNGs, tokens, web fonts, the web guide and branding.pdf
 just check   # the brand rules, on every SVG
 ```
 
